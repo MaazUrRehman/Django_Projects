@@ -1,0 +1,42 @@
+<html>
+    <head>
+        <title>{{title}}</title>
+
+    </head>
+    <body>
+        <h1>
+            {{text}}
+        </h1>
+        {% for x in developers %}
+        <div>{{x}}</div>
+        {% endfor %}
+
+        <table border="1">
+            <tr>
+                <th>Name</th>
+                <th>Projects</th>
+            </tr>
+            {% for d in projects %}
+            <tr>
+                <th>{{d.name}}</th>
+                <th>{{d.project}}</th>
+            </tr>
+            {%endfor%}
+        </table>
+
+        {% if numbers|length > 0 %}
+        <p>List has values</p>    
+            {% for n in numbers %}
+                {% if n > 50 %}        
+                <div>
+                    {{n}}
+                </div>
+                {% endif %}
+            {%endfor%}
+        {% else %}
+        <p>no data found</p>
+        {%endif%}    
+
+        
+    </body>
+</html>
